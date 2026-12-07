@@ -8,16 +8,16 @@ A **skill** is a folder of instructions (plus optional scripts and reference fil
 
 Skills here move through two stages, each with its own **Skills Tracker** (the `README.md` in that folder):
 
-- **[`development/`](development/README.md)** — one folder per skill being built (`development/<skill-name>/`). The **shippable skill is the `skill-itself/` subfolder** (`SKILL.md` + `references/`) — that is the only part that gets released. Everything beside it is **workshop** material that never ships: `SUGGESTIONS-AND-QUESTIONS.md` (open questions + decision log), `notes.md`, and `example-files/` (git-ignored — real reference code, never committed or shipped).
-- **[`releases/`](releases/README.md)** — finished, versioned releases. Releases are grouped per skill: each skill has a `{skill_name}/` folder, and each release inside it is its own folder named **`{skill_name}_{version}_{date}`** (e.g. `code-like-me/code-like-me_1.1.0_2026-11-28`) containing the importable skill plus a short release-notes `README.md`.
+- **[`development/`](development/README.md)** - one folder per skill being built (`development/<skill-name>/`). The **shippable skill is the `skill-itself/` subfolder** (`SKILL.md` + `references/`) - that is the only part that gets released. Everything beside it is **workshop** material that never ships: `SUGGESTIONS-AND-QUESTIONS.md` (open questions + decision log), `notes.md`, and `example-files/` (git-ignored - real reference code, never committed or shipped).
+- **[`releases/`](releases/README.md)** - finished, versioned releases. Releases are grouped per skill: each skill has a `{skill_name}/` folder, and each release inside it is its own folder named **`{skill_name}_{version}_{date}`** (e.g. `code-like-me/code-like-me_1.1.0_2026-11-28`) containing the importable skill plus a short release-notes `README.md`.
 
 **Promoting a skill to a release:**
 
 1. Finish the work in `development/<skill-name>/skill-itself/`, and bump the `version:` in `SKILL.md` frontmatter (and the skill-active marker line, if it shows the version).
-2. Copy that `skill-itself/` into `releases/<skill-name>/<skill-name>_<version>_<date>/<skill-name>/` — rename the inner folder to the skill name, since that is what an agent imports.
+2. Copy that `skill-itself/` into `releases/<skill-name>/<skill-name>_<version>_<date>/<skill-name>/` - rename the inner folder to the skill name, since that is what an agent imports.
 3. Write the release's `README.md` with release notes: what changed since the previous version.
-4. **Build the upload zip** with `python tools/package_skill.py releases/<skill-name>/<skill-name>_<version>_<date>`. It produces a spec-correct zip with `SKILL.md` at the **root** of the archive (not nested in a folder) and verifies it reads back, and it refuses an upload-hostile description. **Never zip with PowerShell `Compress-Archive`** — it writes backslash separators an uploader can't parse. The zip is a rebuildable artifact and is git-ignored.
-5. Update **both** Skills Trackers — add the release under the skill in `development/README.md`, and point the `releases/README.md` entry at the new latest release.
+4. **Build the upload zip** with `python tools/package_skill.py releases/<skill-name>/<skill-name>_<version>_<date>`. It produces a spec-correct zip with `SKILL.md` at the **root** of the archive (not nested in a folder) and verifies it reads back, and it refuses an upload-hostile description. **Never zip with PowerShell `Compress-Archive`** - it writes backslash separators an uploader can't parse. The zip is a rebuildable artifact and is git-ignored.
+5. Update **both** Skills Trackers - add the release under the skill in `development/README.md`, and point the `releases/README.md` entry at the new latest release.
 6. Version with **semver**: *patch* for fixes, *minor* for additive changes, *major* for breaking ones.
 
 The rest of this guide is how you build the `skill-itself/` folder in the first place.
@@ -108,7 +108,7 @@ description: Use this skill when the user wants to <do X>. Triggers include <key
 - Name concrete triggers: file extensions, tool names, phrases users say.
 - State exclusions, so it does not fire on the wrong tasks.
 - Stay under roughly 1,000 characters.
-- Keep it YAML-safe plain text — no `#` (a YAML comment indicator) and no `: ` (colon-space). These break the frontmatter value, so an uploader may report "No description found". Backticks are risky too.
+- Keep it YAML-safe plain text - no `#` (a YAML comment indicator) and no `: ` (colon-space). These break the frontmatter value, so an uploader may report "No description found". Backticks are risky too.
 
 | Weak | Strong |
 |------|--------|
@@ -207,7 +207,7 @@ Place the skill folder where your agent platform looks for skills. Common locati
 
 - **Personal:** `~/.claude/skills/my-skill-name/`
 - **Project (shared via git):** `<repo>/.claude/skills/my-skill-name/`
-- **Uploaded through the app's skills settings** — upload a zip with `SKILL.md` at the **root** of the archive (not nested inside a folder); a nested `SKILL.md` can make the uploader report "No description found". Build it with `tools/package_skill.py`, which gets this right and verifies the result.
+- **Uploaded through the app's skills settings** - upload a zip with `SKILL.md` at the **root** of the archive (not nested inside a folder); a nested `SKILL.md` can make the uploader report "No description found". Build it with `tools/package_skill.py`, which gets this right and verifies the result.
 
 Check your platform's documentation for the exact path, as it can vary by product and version.
 
