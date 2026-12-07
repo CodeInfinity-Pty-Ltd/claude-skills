@@ -77,6 +77,7 @@ Credit whoever created each skill. Add a row when you add a skill.
 | Skill | Type | Created by | Added |
 |---|---|---|---|
 | `code-like-me-builder-tina4` | General | Schalk | 2026-12-07 |
+| `code-like-schalk` | Project specific (hertex) | Schalk | 2026-12-07 |
 
 ## Notes
 

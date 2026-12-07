@@ -14,4 +14,8 @@ See the [root README](../README.md) for the full development -> release workflow
 
 ## Project-specific
 
-_None yet - add a `<project-name>/` section here as project skills are released._
+### Hertex
+
+| Skill | Latest release | Date | All releases |
+|---|---|---|---|
+| `code-like-schalk` | [1.7.0](hertex/code-like-schalk/code-like-schalk_1.7.0_2026-12-07) | 2026-12-07 | [folder](hertex/code-like-schalk) |
