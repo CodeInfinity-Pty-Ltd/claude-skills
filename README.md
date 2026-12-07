@@ -11,7 +11,7 @@ Where a skill goes depends on who can use it:
 
 Give every skill folder a proper functional name that says what the skill does (for example `code-like-me-builder-tina4`, not `my-skill` or `tools`), and match the `name` in its `SKILL.md`. Project folders use the project's name as the team knows it (`qfinder`, not `client-a`).
 
-When you add a skill, add a row for it to the ledger below crediting whoever created it.
+When you add a skill, add a row for it to the ledger below crediting whoever created it. Type is `General` or `Project specific (<project>)`, e.g. `Project specific (qfinder)`.
 
 ## Layout
 
@@ -38,6 +38,6 @@ Copy or symlink the skill folder into `~/.claude/skills/` (all projects) or `<pr
 
 ## Ledger
 
-| Skill | Path | Created by | Added |
+| Skill | Type | Created by | Added |
 |---|---|---|---|
-| `code-like-me-builder-tina4` | `code-like-me-builder-tina4/` | Schalk | 2026-12-07 |
+| `code-like-me-builder-tina4` | General | Schalk | 2026-12-07 |
