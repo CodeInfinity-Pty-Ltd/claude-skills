@@ -1,6 +1,6 @@
 # claude-skills
 
-Shared Claude Code skills for the Code Infinity team. Everyone can contribute.
+Shared Claude Code skills for the Code Infinity team. Anyone can contribute - see Contributing below.
 
 ## Adding a skill
 
@@ -31,7 +31,7 @@ Copy or symlink the skill folder into `~/.claude/skills/` (all projects) or `<pr
 
 ## Contributing
 
-- Branch, add or change one skill, open a pull request.
+- Anyone can contribute, no org membership needed: fork the repo, add or change one skill on a branch in your fork, and open a pull request here. Code Infinity team members can branch in this repo directly.
 - Bump the skill's version in `SKILL.md` when you change it.
 - Keep internal details (company URLs, tokens, client names) out of skills meant for the community; put them in a separate internal add-on skill.
 - Markdown style: spaced hyphens ( - ), not em dashes.
